@@ -13,7 +13,8 @@ function runs(md, base = {}) {
   const out = [];
   const re = /\*\*(.+?)\*\*|\[([^\]]+)\]\(([^)]+)\)|`([^`]+)`|\*([^*]+)\*/g;
   let last = 0, m;
-  const push = (t, o = {}) => { if (t) out.push(new TextRun({ text: t, size: FS, ...base, ...o })); };
+  const tie = (t) => t.replace(/(^|[\s(«])(ч|ст|п|пп|прил)\. /g, "$1$2.\u00A0").replace(/№ /g, "№\u00A0").replace(/(\d)-ФЗ/g, "$1\u2011ФЗ");
+  const push = (t, o = {}) => { if (t) out.push(new TextRun({ text: tie(t), size: FS, ...base, ...o })); };
   while ((m = re.exec(md))) {
     push(md.slice(last, m.index));
     if (m[1] !== undefined) {
@@ -32,7 +33,7 @@ function runs(md, base = {}) {
 function cellParas(md, base) {
   return md.split("<br>").map((part) => new Paragraph({ children: runs(part.trim(), base), spacing: { after: 80 } }));
 }
-const W = [500, 1700, 2700, 2100, 2300, 1338, 4000];
+const W = [500, 1700, 2600, 2100, 2200, 1900, 3338];
 const SUM = W.reduce((a, b) => a + b, 0);
 const border = { style: BorderStyle.SINGLE, size: 4, color: LINE };
 const borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
@@ -42,7 +43,7 @@ const split = (l) => l.slice(1, l.lastIndexOf("|")).split(" | ").map((s) => s.tr
 const head = split(lines[0]);
 const rows = [new TableRow({ tableHeader: true, cantSplit: true, children: head.map((h, i) => new TableCell({
   width: { size: W[i], type: WidthType.DXA }, shading: { type: ShadingType.CLEAR, fill: ORANGE }, verticalAlign: VerticalAlign.CENTER, margins,
-  children: [new Paragraph({ children: [new TextRun({ text: h, bold: true, color: "FFFFFF", size: FS })], spacing: { after: 40 } })] })) })];
+  children: [new Paragraph({ alignment: AlignmentType.CENTER, children: [new TextRun({ text: h, bold: true, color: "FFFFFF", size: FS })], spacing: { after: 40 } })] })) })];
 let stripe = false;
 for (const l of lines.slice(1)) {
   const g = l.match(/^\| \*\*(.+?)\*\*(.*?)\|+\s*$/);
