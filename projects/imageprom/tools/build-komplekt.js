@@ -32,7 +32,7 @@ function runs(md, base = {}) {
 function cellParas(md, base) {
   return md.split("<br>").map((part) => new Paragraph({ children: runs(part.trim(), base), spacing: { after: 80 } }));
 }
-const W = [500, 1700, 2700, 1650, 2500, 1338, 4250];
+const W = [500, 1700, 2700, 2100, 2300, 1338, 4000];
 const SUM = W.reduce((a, b) => a + b, 0);
 const border = { style: BorderStyle.SINGLE, size: 4, color: LINE };
 const borders = { top: border, bottom: border, left: border, right: border, insideHorizontal: border, insideVertical: border };
@@ -90,8 +90,8 @@ const doc = new Document({
     children: [
       headerTbl,
       new Paragraph({ text: "Комплект документов по ПД для компании", style: "Title", spacing: { before: 240, after: 60 } }),
-      new Paragraph({ text: "11 ноября 2026", style: "DocDate" }),
-      new Paragraph({ spacing: { after: 200 }, children: [new TextRun("Образцы документов лежат в папке «Документы_ПД_образцы_Имиджлайн» на Яндекс.Диске: "),
+      new Paragraph({ text: "12 ноября 2026", style: "DocDate" }),
+      new Paragraph({ spacing: { after: 200 }, children: [new TextRun("Образцы документов лежат в папке «Документы_ПД_образцы» на Яндекс.Диске: "),
         new ExternalHyperlink({ link: "https://disk.yandex.ru/d/QZKXV3e4WIsqrw", children: [new TextRun({ text: "https://disk.yandex.ru/d/QZKXV3e4WIsqrw", color: LINKBLUE, underline: { type: UnderlineType.SINGLE } })] }),
         new TextRun(". Имя каждого файла начинается с номера строки таблицы.")] }),
       table,
